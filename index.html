@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melvia: Duygu Günlüğü</title>
+<meta name="description" content="Duygularını yaz, yak ve hafifle. Bahçeni büyüt, geleceğe mektup yaz. App Store ve Google Play'de.">
+<meta name="theme-color" content="#5A2430">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melvia: Duygu Günlüğü">
+<meta property="og:description" content="Duygularını yaz, yak ve hafifle. Bahçeni büyüt, geleceğe mektup yaz.">
+<!-- Sayfanın adresi değişirse aşağıdaki iki satır da değişmeli -->
+<meta property="og:url" content="https://melviaapp.github.io/">
+<meta property="og:image" content="https://melviaapp.github.io/gorsel/paylasim.jpg">
+<link rel="icon" href="gorsel/ikon.png">
+<link rel="apple-touch-icon" href="gorsel/ikon.png">
+<link rel="preload" href="yazi/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Telefonu tanır ve doğru mağazayı kendiliğinden açar. Bilgisayarda sayfa kalır, iki buton görünür.
+  // Yönlendirme bir yerde engellenirse telefondaki kişi de butonlarla devam edebilir.
+  (function () {
+    var h = document.documentElement, ua = navigator.userAgent;
+    h.classList.add('js');
+    // Yeni iPad'ler kendini Mac diye tanıtır; dokunmatik ekrandan ayırt edilir.
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = !ios && /Android/.test(ua);
+    if (ios) { h.classList.add('ios'); location.replace('https://apps.apple.com/app/id6842165376'); }
+    else if (android) { h.classList.add('android'); location.replace('https://play.google.com/store/apps/details?id=com.melvia.app'); }
+    var dil = new URLSearchParams(location.search).get('dil') || navigator.language || 'tr';
+    if (!/^tr/i.test(dil)) h.lang = 'en';
+  })();
+</script>
+<style>
+  @font-face { font-family: Playfair; src: url(yazi/playfair.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Inter; src: url(yazi/inter.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+  :root {
+    --erik: #5A2430;
+    --erik-koyu: #471924;
+    --gul: #E3B4B4;
+    --krem: #FBEAD4;
+    --kagit: #FFFAF1;
+    --murekkep: #3D2A2A;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--erik); -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: max(20px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom));
+    background: var(--erik); color: var(--krem);
+    font: 500 16px/1.5 Inter, system-ui, sans-serif;
+  }
+  html[lang=tr] [lang=en], html[lang=en] body [lang=tr] { display: none; }
+
+  main { width: 100%; max-width: 360px; display: grid; justify-items: center; text-align: center; }
+
+  /* Telefon: uygulamanın gerçek ana ekranı, altı sayfanın içine doğru kesilir. */
+  .telefon {
+    --t: clamp(196px, 37svh, 280px);
+    width: var(--t); height: calc(var(--t) * 1.2); overflow: hidden;
+    border: calc(var(--t) * .026) solid #1C1412; border-bottom: 0;
+    border-radius: calc(var(--t) * .15) calc(var(--t) * .15) 0 0;
+    background: #EFE3CF;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .telefon img { width: 100%; height: auto; }
+  html[lang=tr] .telefon [lang=tr], html[lang=en] .telefon [lang=en] { display: block; }
+
+  h1 { font: 600 44px/1.1 Playfair, Georgia, serif; margin-top: 14px; }
+  .ozet { margin-top: 8px; max-width: 30ch; text-wrap: balance; }
+
+  .magazalar { display: grid; gap: 12px; width: 100%; margin-top: 24px; }
+  .magaza {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 56px; padding: 0 20px; border-radius: 28px;
+    background: var(--krem); color: var(--erik-koyu);
+    border: 1.5px solid var(--krem);
+    font-size: 17px; text-decoration: none;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: transform .14s ease-out;
+  }
+  .magaza svg { width: 24px; height: 24px; flex: none; }
+  .magaza:active { transform: scale(.97); }
+  .magaza:focus-visible { outline: 3px solid var(--gul); outline-offset: 3px; }
+  @media (hover: hover) { .magaza:hover { background: var(--kagit); border-color: var(--kagit); } }
+
+  /* Kendi telefonunun mağazası üstte ve dolu, diğeri altta ve çerçeveli */
+  .android .play { order: -1; }
+  .ios .play, .android .apple { background: transparent; color: var(--krem); border-color: #A56C76; }
+
+  footer { margin-top: 20px; font-size: 14px; color: var(--gul); }
+
+  @media (min-width: 820px) {
+    main { max-width: 860px; grid-template-columns: auto 1fr; column-gap: 72px; justify-items: start; text-align: left; align-items: center; }
+    .telefon { --t: 340px; }
+    h1 { font-size: 72px; margin-top: 0; }
+    .ozet { font-size: 18px; }
+    .magazalar { max-width: 340px; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+  <div class="telefon">
+    <img lang="tr" src="gorsel/ekran-tr.webp" width="720" height="1003" alt="Melvia ana ekranı: Bugün nasıl hissediyorsun?">
+    <img lang="en" src="gorsel/ekran-en.webp" width="720" height="1003" loading="lazy" alt="Melvia home screen: How are you feeling today?">
+  </div>
+
+  <div class="bilgi">
+    <h1>Melvia</h1>
+    <p class="ozet">
+      <span lang="tr">Duygularını yaz, yak ve hafifle. Bahçeni büyüt, geleceğe mektup yaz.</span>
+      <span lang="en">Write your feelings, burn them and let go. Grow your garden, write to your future self.</span>
+    </p>
+
+    <div class="magazalar">
+      <a class="magaza apple" href="https://apps.apple.com/app/id6842165376">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        <span lang="tr">App Store'dan indir</span><span lang="en">Get it on the App Store</span>
+      </a>
+      <a class="magaza play" href="https://play.google.com/store/apps/details?id=com.melvia.app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A0D8" d="M3.6 1.8c-.3.3-.5.7-.5 1.3v17.8c0 .6.2 1 .5 1.3L13.8 12z"/><path fill="#E8A800" d="m17.2 8.6-3.4 3.4 3.4 3.4 4-2.3c1.1-.6 1.1-1.6 0-2.2z"/><path fill="#E5394A" d="M3.6 22.2c.4.4 1 .4 1.7 0l11.9-6.8-3.4-3.4z"/><path fill="#00A862" d="M3.6 1.8c.4-.4 1-.4 1.7 0l11.9 6.8-3.4 3.4z"/></svg>
+        <span lang="tr">Google Play'den indir</span><span lang="en">Get it on Google Play</span>
+      </a>
+    </div>
+
+    <footer>
+      <p><span lang="tr">Ücretsiz. Hesap yok, reklam yok.</span><span lang="en">Free. No account, no ads.</span></p>
+    </footer>
+  </div>
+</main>
+<script>
+  if (document.documentElement.lang === 'en') document.title = 'Melvia: Mood Journal & Calm';
+</script>
+</body>
+</html>
